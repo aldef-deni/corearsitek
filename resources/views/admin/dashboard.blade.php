@@ -108,8 +108,10 @@
             </li>
             <li>
                 <strong>Layanan</strong> — kartu layanan (ikon, judul, deskripsi) yang tampil di Beranda
-                dan halaman <em>Layanan</em>. Judulnya juga otomatis jadi pilihan <em>Jenis Layanan</em>
-                pada formulir pengajuan di halaman Kontak. Saat ini terisi {{ $servicesCount }} layanan.
+                dan halaman <em>Layanan</em>. Status Aktif menentukan kartu yang muncul di halaman
+                <em>Layanan</em>, sedangkan semua judul (termasuk yang tidak aktif) tetap menjadi pilihan
+                <em>Jenis Layanan</em> pada formulir pengajuan di halaman Kontak. Saat ini terisi
+                {{ $servicesCount }} layanan.
             </li>
             <li>
                 <strong>Keunggulan</strong> — daftar pada bagian “Apa yang Anda Dapatkan?” di Beranda,

@@ -82,7 +82,7 @@ class PageController extends Controller
         return view('pages.services', [
             'contents' => $this->contents(),
             'banners' => $this->banners('services'),
-            'services' => Service::orderBy('sort_order')->get(),
+            'services' => Service::active()->orderBy('sort_order')->get(),
         ]);
     }
 

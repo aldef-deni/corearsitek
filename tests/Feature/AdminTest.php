@@ -49,6 +49,80 @@ class AdminTest extends TestCase
         $this->get(route('about'))->assertStatus(200)->assertSee('TENTANG COREARSITEK');
     }
 
+    public function test_inactive_service_is_hidden_from_services_page_but_remains_in_contact_form(): void
+    {
+        Service::create([
+            'title' => 'LAYANAN AKTIF',
+            'icon' => 'fa-house-chimney',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+        Service::create([
+            'title' => 'LAYANAN TIDAK AKTIF',
+            'icon' => 'fa-couch',
+            'is_active' => false,
+            'sort_order' => 2,
+        ]);
+
+        $this->get(route('services'))
+            ->assertOk()
+            ->assertSee('LAYANAN AKTIF')
+            ->assertDontSee('LAYANAN TIDAK AKTIF');
+
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('value="LAYANAN AKTIF"', false)
+            ->assertSee('value="LAYANAN TIDAK AKTIF"', false);
+    }
+
+    public function test_admin_can_deactivate_a_service(): void
+    {
+        $service = Service::create([
+            'title' => 'LAYANAN UJI',
+            'icon' => 'fa-house-chimney',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+        $admin = $this->adminUser();
+
+        $this->actingAs($admin)->get(route('admin.services.index'))
+            ->assertOk()
+            ->assertSee('Status')
+            ->assertSee('name="is_active"', false);
+
+        $this->actingAs($admin)->put(route('admin.services.update', $service), [
+            'title' => $service->title,
+            'icon' => $service->icon,
+            'sort_order' => $service->sort_order,
+            'is_active' => '0',
+        ])->assertRedirect();
+
+        $this->assertFalse($service->fresh()->is_active);
+    }
+
+    public function test_save_all_can_update_service_visibility(): void
+    {
+        $service = Service::create([
+            'title' => 'LAYANAN UJI SIMPAN SEMUA',
+            'icon' => 'fa-house-chimney',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        $this->actingAs($this->adminUser())->put(route('admin.services.saveAll'), [
+            'rows' => [
+                $service->id => [
+                    'title' => $service->title,
+                    'icon' => $service->icon,
+                    'is_active' => '0',
+                    'sort_order' => $service->sort_order,
+                ],
+            ],
+        ])->assertRedirect();
+
+        $this->assertFalse($service->fresh()->is_active);
+    }
+
     public function test_removed_menu_items_are_gone(): void
     {
         $this->get('/')

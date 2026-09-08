@@ -25,6 +25,7 @@ class ServiceController extends Controller
             'icon' => ['nullable', 'string', 'max:100'],
             'sort_order' => ['nullable', 'integer'],
         ]);
+        $data['is_active'] = $request->boolean('is_active');
 
         $baru = Service::create($data);
 
@@ -41,6 +42,7 @@ class ServiceController extends Controller
             'icon' => ['nullable', 'string', 'max:100'],
             'sort_order' => ['nullable', 'integer'],
         ]);
+        $data['is_active'] = $request->boolean('is_active');
 
         $service->update($data);
 
@@ -69,11 +71,12 @@ class ServiceController extends Controller
             'subtitle' => ['nullable', 'string', 'max:255'],
             'subtitle_en' => ['nullable', 'string', 'max:255'],
             'icon' => ['nullable', 'string', 'max:100'],
+            'is_active' => ['required', 'boolean'],
             'sort_order' => ['nullable', 'integer'],
         ]);
 
         return $this->kembaliKeBaris('layanan', null, $berubah
-            ? $berubah . ' baris Layanan disimpan.'
+            ? $berubah.' baris Layanan disimpan.'
             : 'Tidak ada perubahan untuk disimpan.');
     }
 

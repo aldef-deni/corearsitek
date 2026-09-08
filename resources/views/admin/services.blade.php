@@ -3,7 +3,10 @@
 @section('title', 'Layanan')
 
 @section('content')
-    <h1 class="page-title">Layanan</h1>
+    <h1 class="page-title">
+        Layanan
+        <small>Status Aktif mengatur tampilan di halaman Layanan. Semua layanan tetap tersedia pada pilihan formulir pengajuan.</small>
+    </h1>
 
     <div id="baris-layanan" class="card">
         <h2>Tambah Layanan</h2>
@@ -24,6 +27,13 @@
             <div class="field field-sm">
                 <label>Urutan</label>
                 <input type="number" name="sort_order" value="0">
+            </div>
+            <div class="field field-sm">
+                <label>Status</label>
+                <input type="hidden" name="is_active" value="0">
+                <label class="checkbox">
+                    <input type="checkbox" name="is_active" value="1" @checked((bool) old('is_active', true))> Aktif
+                </label>
             </div>
             <button type="submit" class="btn btn-red"><i class="fa-solid fa-plus"></i> Tambah</button>
         </form>
@@ -53,6 +63,13 @@
                 <div class="field field-sm">
                     <label>Urutan</label>
                     <input type="number" name="sort_order" value="{{ $service->sort_order }}">
+                </div>
+                <div class="field field-sm">
+                    <label>Status</label>
+                    <input type="hidden" name="is_active" value="0">
+                    <label class="checkbox">
+                        <input type="checkbox" name="is_active" value="1" @checked($service->is_active)> Aktif
+                    </label>
                 </div>
                 <button type="submit" class="btn btn-red btn-flash"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
             </form>
